@@ -1,0 +1,26 @@
+# Dependências
+node_modules/
+
+# Build
+dist/
+target/
+build/
+
+# Ambiente (nunca versionar segredos)
+.env
+.env.local
+backend/.env
+frontend/.env
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
