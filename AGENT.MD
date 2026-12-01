@@ -1,5 +1,6 @@
 ### Regras
 **1. Só implemente funcionalidades que forem explicitamente pedidas e não altere uma funcionalidade sem pedir confirmação
+**2. Design System: o projeto deve ter um design system próprio. Os componentes devem seguir a mesma identidade visual e ser reutilizados sempre que possível. Tema dark e visual minimalista.
 
 ### 🎯 Funcionalidades Necessárias
 
@@ -118,7 +119,7 @@ Comece pelo **modelo de dados** e pelo **fluxo de saída com FEFO**. É a parte 
 - Constraints: FKs, `CHECK` (quantidade >= 0, tipo in entrada/saida), índice único em `codigo_barras`, índices por `produto_id` e `data_validade`.
 - Entidades JPA correspondentes no backend.
 
-**- [ ] Etapa 3 — Produtos (backend + frontend)**
+**- [x] Etapa 3 — Produtos (backend + frontend)**
 - Backend: CRUD `/api/produtos` + busca por nome/código de barras.
 - Frontend: tela "Produtos" com listagem e formulário "Novo Produto".
 
