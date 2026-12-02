@@ -154,3 +154,15 @@ export function registrarSaida(payload: SaidaPayload) {
     body: JSON.stringify(payload),
   })
 }
+
+export interface EstoqueItem {
+  produtoId: number
+  nome: string
+  codigoBarras: string | null
+  controlado: boolean
+  quantidadeTotal: number
+}
+
+export function listarEstoque() {
+  return request<EstoqueItem[]>('/estoque')
+}

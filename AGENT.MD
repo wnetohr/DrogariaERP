@@ -131,7 +131,7 @@ Comece pelo **modelo de dados** e pelo **fluxo de saída com FEFO**. É a parte 
 - Backend: `POST /api/saidas` com sugestão FEFO, validação de controlados (paciente/prescritor/CRM) e baixa transacional no lote.
 - Frontend: tela "Saídas" com o fluxo do AGENT.MD.
 
-**- [ ] Etapa 6 — Consulta de Estoque (backend + frontend)**
+**- [x] Etapa 6 — Consulta de Estoque (backend + frontend)**
 - Backend: `GET /api/estoque` (total por produto) e `GET /api/produtos/{id}/lotes` (detalhe por lote).
 - Frontend: tela "Estoque" com drill-down por lote.
 
