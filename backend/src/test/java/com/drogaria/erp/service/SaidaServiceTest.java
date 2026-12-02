@@ -185,6 +185,80 @@ class SaidaServiceTest {
                             e -> assertThat(e.getReason()).isEqualTo("Estoque insuficiente para o produto"));
         }
 
+    }
+
+    @Nested
+    class LotesVencidos {
+
+        @Test
+        void pulaLoteVencidoEDaBaixaNoProximoValido() {
+            Produto produto = produto(false);
+            Lote vencido = lote(10L, produto, "V", HOJE.minusDays(1), 10);
+            Lote valido = lote(11L, produto, "A", HOJE.plusDays(30), 10);
+            dadoProdutoComLotes(produto, vencido, valido);
+
+            SaidaResponse resposta = service.registrar(saida(3));
+
+            assertThat(resposta.baixas()).extracting(SaidaResponse.LoteBaixa::numeroLote).containsExactly("A");
+            assertThat(vencido.getQuantidadeAtual()).isEqualTo(10);
+            assertThat(valido.getQuantidadeAtual()).isEqualTo(7);
+        }
+
+        @Test
+        void loteQueVenceHojeAindaPodeSerDispensado() {
+            Produto produto = produto(false);
+            Lote venceHoje = lote(10L, produto, "H", HOJE, 5);
+            dadoProdutoComLotes(produto, venceHoje);
+
+            SaidaResponse resposta = service.registrar(saida(2));
+
+            assertThat(resposta.baixas()).extracting(SaidaResponse.LoteBaixa::numeroLote).containsExactly("H");
+            assertThat(venceHoje.getQuantidadeAtual()).isEqualTo(3);
+        }
+
+        @Test
+        void recusaQuandoSoHaEstoqueVencidoEInformaQuantidadeBloqueada() {
+            Produto produto = produto(false);
+            dadoProdutoComLotes(produto,
+                    lote(10L, produto, "V1", HOJE.minusDays(40), 4),
+                    lote(11L, produto, "V2", HOJE.minusDays(1), 6));
+
+            assertThatThrownBy(() -> service.registrar(saida(1)))
+                    .isInstanceOfSatisfying(ResponseStatusException.class, e -> {
+                        assertThat(e.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
+                        assertThat(e.getReason()).isEqualTo(
+                                "Estoque insuficiente para o produto (10 un. em lotes vencidos não podem ser dispensadas)");
+                    });
+            verify(movimentacaoRepository, never()).save(any());
+        }
+
+        @Test
+        void estoqueVencidoNaoCompletaQuantidadeFaltante() {
+            Produto produto = produto(false);
+            Lote vencido = lote(10L, produto, "V", HOJE.minusDays(1), 10);
+            Lote valido = lote(11L, produto, "A", HOJE.plusDays(30), 2);
+            dadoProdutoComLotes(produto, vencido, valido);
+
+            assertThatThrownBy(() -> service.registrar(saida(5)))
+                    .isInstanceOfSatisfying(ResponseStatusException.class, e -> assertThat(e.getReason())
+                            .isEqualTo("Estoque insuficiente para o produto (10 un. em lotes vencidos não podem ser dispensadas)"));
+        }
+
+        @Test
+        void controladoVencidoNaoGeraDispensacao() {
+            Produto produto = produto(true);
+            dadoProdutoComLotes(produto, lote(10L, produto, "V", HOJE.minusDays(1), 10));
+
+            assertThatThrownBy(() -> service.registrar(
+                    new SaidaRequest(PRODUTO_ID, 1, "Maria", "Dr. Lima", "CRM/MG 1")))
+                    .isInstanceOf(ResponseStatusException.class);
+            verify(dispensacaoControladaRepository, never()).save(any());
+        }
+    }
+
+    @Nested
+    class ProdutoInexistente {
+
         @Test
         void recusaProdutoInexistente() {
             when(produtoRepository.findById(PRODUTO_ID)).thenReturn(Optional.empty());

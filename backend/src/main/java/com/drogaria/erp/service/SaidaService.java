@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,13 +56,23 @@ public class SaidaService {
         }
 
         List<Lote> lotes = loteRepository.findByProdutoIdOrderByDataValidadeAscIdAsc(produto.getId());
+        LocalDate hoje = LocalDate.now();
 
         int restante = request.quantidade();
+        int quantidadeVencida = 0;
         List<SaidaResponse.LoteBaixa> baixas = new ArrayList<>();
         Movimentacao primeiraMovimentacao = null;
 
         for (Lote lote : lotes) {
-            if (lote.getQuantidadeAtual() <= 0 || restante <= 0) {
+            if (lote.getQuantidadeAtual() <= 0) {
+                continue;
+            }
+            // Lote vencido (validade anterior a hoje) nunca pode ser dispensado.
+            if (lote.getDataValidade().isBefore(hoje)) {
+                quantidadeVencida += lote.getQuantidadeAtual();
+                continue;
+            }
+            if (restante <= 0) {
                 continue;
             }
             int baixa = Math.min(lote.getQuantidadeAtual(), restante);
@@ -91,7 +102,11 @@ public class SaidaService {
         }
 
         if (restante > 0) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Estoque insuficiente para o produto");
+            String mensagem = "Estoque insuficiente para o produto";
+            if (quantidadeVencida > 0) {
+                mensagem += " (" + quantidadeVencida + " un. em lotes vencidos não podem ser dispensadas)";
+            }
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, mensagem);
         }
 
         Long dispensacaoId = null;
