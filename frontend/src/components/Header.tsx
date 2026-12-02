@@ -1,6 +1,6 @@
 import './Header.css'
 
-export type PageKey = 'produtos' | 'entradas' | 'saidas' | 'estoque' | 'alertas'
+export type PageKey = 'produtos' | 'entradas' | 'saidas' | 'estoque' | 'alertas' | 'movimentacoes'
 
 const NAV_ITEMS: { key: PageKey; label: string }[] = [
   { key: 'produtos', label: 'Produtos' },
@@ -8,6 +8,7 @@ const NAV_ITEMS: { key: PageKey; label: string }[] = [
   { key: 'saidas', label: 'Saídas' },
   { key: 'estoque', label: 'Estoque' },
   { key: 'alertas', label: 'Alertas' },
+  { key: 'movimentacoes', label: 'Movimentações' },
 ]
 
 interface HeaderProps {

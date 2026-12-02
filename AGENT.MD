@@ -139,7 +139,7 @@ Comece pelo **modelo de dados** e pelo **fluxo de saída com FEFO**. É a parte 
 - Backend: `GET /api/alertas?dias=30|60|90` → lotes vencidos e a vencer.
 - Frontend: tela "Alertas" com filtro de período e destaque visual para vencidos.
 
-**- [ ] Etapa 8 — Histórico de Movimentações (backend + frontend)**
+**- [x] Etapa 8 — Histórico de Movimentações (backend + frontend)**
 - Backend: `GET /api/movimentacoes` com filtro por período/produto.
 - Frontend: tela "Movimentações" com vínculo à dispensa controlada.
 

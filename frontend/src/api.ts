@@ -181,3 +181,35 @@ export interface Alerta {
 export function listarAlertas(dias: number) {
   return request<Alerta[]>(`/alertas?dias=${dias}`)
 }
+
+export interface Movimentacao {
+  id: number
+  tipo: 'entrada' | 'saida'
+  quantidade: number
+  dataHora: string
+  usuario: string | null
+  produtoId: number
+  produtoNome: string
+  numeroLote: string
+  dispensacaoId: number | null
+  paciente: string | null
+  prescritor: string | null
+  crm: string | null
+}
+
+export interface MovimentacaoFiltros {
+  produtoId?: number
+  dataInicio?: string
+  dataFim?: string
+  tipo?: 'entrada' | 'saida'
+}
+
+export function listarMovimentacoes(filtros?: MovimentacaoFiltros) {
+  const params = new URLSearchParams()
+  if (filtros?.produtoId) params.set('produtoId', String(filtros.produtoId))
+  if (filtros?.dataInicio) params.set('dataInicio', filtros.dataInicio)
+  if (filtros?.dataFim) params.set('dataFim', filtros.dataFim)
+  if (filtros?.tipo) params.set('tipo', filtros.tipo)
+  const qs = params.toString()
+  return request<Movimentacao[]>(`/movimentacoes${qs ? `?${qs}` : ''}`)
+}
