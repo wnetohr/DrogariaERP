@@ -1,12 +1,34 @@
 import './Header.css'
 
-export function Header() {
+export type PageKey = 'produtos' | 'entradas' | 'saidas'
+
+const NAV_ITEMS: { key: PageKey; label: string }[] = [
+  { key: 'produtos', label: 'Produtos' },
+  { key: 'entradas', label: 'Entradas' },
+  { key: 'saidas', label: 'Saídas' },
+]
+
+interface HeaderProps {
+  active: PageKey
+  onNavigate: (page: PageKey) => void
+}
+
+export function Header({ active, onNavigate }: HeaderProps) {
   return (
     <header className="header">
       <div className="header__inner">
         <span className="header__brand">Drogaria ERP</span>
         <nav className="header__nav">
-          <span className="header__link header__link--active">Produtos</span>
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              className={`header__link ${item.key === active ? 'header__link--active' : ''}`}
+              onClick={() => onNavigate(item.key)}
+            >
+              {item.label}
+            </button>
+          ))}
         </nav>
       </div>
     </header>

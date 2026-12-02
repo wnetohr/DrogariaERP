@@ -85,3 +85,72 @@ export function atualizarProduto(id: number, payload: ProdutoPayload) {
 export function excluirProduto(id: number) {
   return request<void>(`/produtos/${id}`, { method: 'DELETE' })
 }
+
+export interface EntradaPayload {
+  produtoId: number
+  numeroLote: string
+  dataValidade: string
+  quantidade: number
+}
+
+export interface EntradaResponse {
+  loteId: number
+  produtoId: number
+  produtoNome: string
+  numeroLote: string
+  dataValidade: string
+  quantidadeAtual: number
+  quantidadeRecebida: number
+  movimentacaoId: number
+}
+
+export function registrarEntrada(payload: EntradaPayload) {
+  return request<EntradaResponse>('/entradas', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+export interface Lote {
+  id: number
+  produtoId: number
+  numeroLote: string
+  dataValidade: string
+  quantidadeAtual: number
+}
+
+export function listarLotes(produtoId: number) {
+  return request<Lote[]>(`/lotes?produtoId=${produtoId}`)
+}
+
+export interface SaidaPayload {
+  produtoId: number
+  quantidade: number
+  paciente?: string | null
+  prescritor?: string | null
+  crm?: string | null
+}
+
+export interface SaidaLoteBaixa {
+  loteId: number
+  numeroLote: string
+  dataValidade: string
+  quantidadeBaixada: number
+  quantidadeRestante: number
+}
+
+export interface SaidaResponse {
+  produtoId: number
+  produtoNome: string
+  controlado: boolean
+  quantidade: number
+  baixas: SaidaLoteBaixa[]
+  dispensacaoId: number | null
+}
+
+export function registrarSaida(payload: SaidaPayload) {
+  return request<SaidaResponse>('/saidas', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}

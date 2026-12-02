@@ -4,7 +4,6 @@ import type { Produto, ProdutoPayload } from '../api'
 import { Button } from './ui/Button'
 import { Checkbox } from './ui/Checkbox'
 import { Input } from './ui/Input'
-import './ProdutoForm.css'
 
 interface ProdutoFormProps {
   initial: Produto | null

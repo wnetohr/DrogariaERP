@@ -1,0 +1,94 @@
+.saida-card {
+  max-width: 640px;
+}
+
+.lotes__title {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.lotes__empty {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.lotes__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.lote-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lote-item:last-child {
+  border-bottom: none;
+}
+
+.lote-item__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.lote-item__numero {
+  font-weight: 500;
+}
+
+.lote-item__meta {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.lote-item__qtd {
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.controlado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.controlado__titulo {
+  color: var(--color-warning);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.resultado__titulo {
+  font-size: 15px;
+  margin-bottom: var(--space-2);
+}
+
+.resultado__resumo {
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+}
+
+.resultado__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.resultado__item {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}

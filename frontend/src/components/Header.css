@@ -24,10 +24,17 @@
 }
 
 .header__link {
+  background: none;
+  border: none;
+  cursor: pointer;
   color: var(--color-text-muted);
   font-size: 13px;
   padding: 6px 10px;
   border-radius: var(--radius-sm);
+}
+
+.header__link:hover {
+  color: var(--color-text);
 }
 
 .header__link--active {

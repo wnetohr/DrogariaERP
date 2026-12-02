@@ -123,11 +123,11 @@ Comece pelo **modelo de dados** e pelo **fluxo de saída com FEFO**. É a parte 
 - Backend: CRUD `/api/produtos` + busca por nome/código de barras.
 - Frontend: tela "Produtos" com listagem e formulário "Novo Produto".
 
-**- [ ] Etapa 4 — Entrada de Estoque (backend + frontend)**
+**- [x] Etapa 4 — Entrada de Estoque (backend + frontend)**
 - Backend: `POST /api/entradas` → cria `lote` + `movimentacao` tipo entrada.
 - Frontend: tela "Entradas" (busca produto → lote, validade, quantidade → confirma).
 
-**- [ ] Etapa 5 — Saída de Estoque com FEFO + Controlados (backend + frontend)**
+**- [x] Etapa 5 — Saída de Estoque com FEFO + Controlados (backend + frontend)**
 - Backend: `POST /api/saidas` com sugestão FEFO, validação de controlados (paciente/prescritor/CRM) e baixa transacional no lote.
 - Frontend: tela "Saídas" com o fluxo do AGENT.MD.
 
