@@ -1,7 +1,9 @@
 package com.drogaria.erp.controller;
 
+import com.drogaria.erp.dto.LoteResponse;
 import com.drogaria.erp.dto.ProdutoRequest;
 import com.drogaria.erp.dto.ProdutoResponse;
+import com.drogaria.erp.service.LoteService;
 import com.drogaria.erp.service.ProdutoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -23,9 +25,11 @@ import java.util.List;
 public class ProdutoController {
 
     private final ProdutoService service;
+    private final LoteService loteService;
 
-    public ProdutoController(ProdutoService service) {
+    public ProdutoController(ProdutoService service, LoteService loteService) {
         this.service = service;
+        this.loteService = loteService;
     }
 
     @GetMapping
@@ -36,6 +40,12 @@ public class ProdutoController {
     @GetMapping("/{id}")
     public ProdutoResponse buscar(@PathVariable Long id) {
         return service.buscarPorId(id);
+    }
+
+    @GetMapping("/{id}/lotes")
+    public List<LoteResponse> lotes(@PathVariable Long id) {
+        service.buscarPorId(id);
+        return loteService.listarPorProduto(id);
     }
 
     @PostMapping
