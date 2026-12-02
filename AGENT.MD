@@ -143,7 +143,7 @@ Comece pelo **modelo de dados** e pelo **fluxo de saída com FEFO**. É a parte 
 - Backend: `GET /api/movimentacoes` com filtro por período/produto.
 - Frontend: tela "Movimentações" com vínculo à dispensa controlada.
 
-**- [ ] Etapa 9 — Refinamento e Testes**
+**- [x] Etapa 9 — Refinamento e Testes**
 - Testes do backend (foco em FEFO e validação de controlados), tratamento de erros e polimento de UI.
 
 **Observações técnicas**

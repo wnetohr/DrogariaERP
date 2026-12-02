@@ -35,13 +35,21 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  })
+  let res: Response
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      headers: { 'Content-Type': 'application/json' },
+      ...options,
+    })
+  } catch {
+    throw new ApiError(0, 'Não foi possível conectar ao servidor. Verifique se a API está em execução.')
+  }
 
   if (!res.ok) {
-    let message = `Erro ${res.status}`
+    let message =
+      res.status >= 500
+        ? 'Erro no servidor. Tente novamente em instantes.'
+        : `Erro ${res.status}`
     try {
       const body = await res.json()
       if (body?.erro) message = body.erro

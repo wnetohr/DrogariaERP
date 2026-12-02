@@ -25,6 +25,13 @@ function formatarData(iso: string) {
   return `${dia}/${mes}/${ano}`
 }
 
+function hojeIso() {
+  const d = new Date()
+  const mes = String(d.getMonth() + 1).padStart(2, '0')
+  const dia = String(d.getDate()).padStart(2, '0')
+  return `${d.getFullYear()}-${mes}-${dia}`
+}
+
 export function SaidasPage() {
   const [produto, setProduto] = useState<Produto | null>(null)
   const [lotes, setLotes] = useState<Lote[]>([])
@@ -53,8 +60,11 @@ export function SaidasPage() {
       .then((ls) => {
         if (ativo) setLotes(ls)
       })
-      .catch(() => {
-        if (ativo) setLotes([])
+      .catch((err) => {
+        if (ativo) {
+          setLotes([])
+          setErro(err instanceof ApiError ? err.message : 'Erro ao carregar lotes')
+        }
       })
       .finally(() => {
         if (ativo) setCarregandoLotes(false)
@@ -64,7 +74,13 @@ export function SaidasPage() {
     }
   }, [produto])
 
-  const disponiveis = lotes.filter((l) => l.quantidadeAtual > 0)
+  // Mesma regra do backend: lote com validade anterior a hoje está vencido e não pode ser dispensado.
+  const hoje = hojeIso()
+  const comSaldo = lotes.filter((l) => l.quantidadeAtual > 0)
+  const disponiveis = comSaldo.filter((l) => l.dataValidade >= hoje)
+  const quantidadeVencida = comSaldo
+    .filter((l) => l.dataValidade < hoje)
+    .reduce((soma, l) => soma + l.quantidadeAtual, 0)
 
   function trocarProduto(p: Produto | null) {
     setProduto(p)
@@ -159,6 +175,11 @@ export function SaidasPage() {
                     </li>
                   ))}
                 </ul>
+              )}
+              {!carregandoLotes && quantidadeVencida > 0 && (
+                <p className="lotes__empty">
+                  {quantidadeVencida} un. em lotes vencidos não podem ser dispensadas.
+                </p>
               )}
             </div>
           )}
