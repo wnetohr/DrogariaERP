@@ -135,7 +135,7 @@ Comece pelo **modelo de dados** e pelo **fluxo de saída com FEFO**. É a parte 
 - Backend: `GET /api/estoque` (total por produto) e `GET /api/produtos/{id}/lotes` (detalhe por lote).
 - Frontend: tela "Estoque" com drill-down por lote.
 
-**- [ ] Etapa 7 — Alertas de Validade (backend + frontend)**
+**- [x] Etapa 7 — Alertas de Validade (backend + frontend)**
 - Backend: `GET /api/alertas?dias=30|60|90` → lotes vencidos e a vencer.
 - Frontend: tela "Alertas" com filtro de período e destaque visual para vencidos.
 

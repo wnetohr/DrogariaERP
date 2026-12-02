@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Header } from './components/Header'
 import type { PageKey } from './components/Header'
+import { AlertaPage } from './pages/AlertaPage'
 import { EntradasPage } from './pages/EntradasPage'
 import { EstoquePage } from './pages/EstoquePage'
 import { ProdutosPage } from './pages/ProdutosPage'
@@ -19,6 +20,7 @@ function App() {
         {page === 'entradas' && <EntradasPage />}
         {page === 'saidas' && <SaidasPage />}
         {page === 'estoque' && <EstoquePage />}
+        {page === 'alertas' && <AlertaPage />}
       </main>
     </div>
   )

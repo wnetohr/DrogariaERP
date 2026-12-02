@@ -166,3 +166,18 @@ export interface EstoqueItem {
 export function listarEstoque() {
   return request<EstoqueItem[]>('/estoque')
 }
+
+export interface Alerta {
+  loteId: number
+  produtoId: number
+  produtoNome: string
+  numeroLote: string
+  dataValidade: string
+  quantidadeAtual: number
+  vencido: boolean
+  diasAteValidade: number
+}
+
+export function listarAlertas(dias: number) {
+  return request<Alerta[]>(`/alertas?dias=${dias}`)
+}
