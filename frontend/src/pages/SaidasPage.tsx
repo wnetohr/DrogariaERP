@@ -163,14 +163,14 @@ export function SaidasPage() {
               ) : (
                 <ul className="lotes__list">
                   {disponiveis.map((l, i) => (
-                    <li key={l.id} className="lote-item">
+                    <li key={l.id} className={`lote-item ${i === 0 ? 'lote-item--sugerido' : ''}`}>
                       <div className="lote-item__info">
-                        <span className="lote-item__numero">{l.numeroLote}</span>
+                        <span className="lote-item__numero mono">{l.numeroLote}</span>
                         <span className="lote-item__meta">
                           Validade {formatarData(l.dataValidade)}
                         </span>
                       </div>
-                      {i === 0 && <Badge variant="warning">FEFO</Badge>}
+                      {i === 0 && <Badge variant="info">Sugerido (FEFO)</Badge>}
                       <span className="lote-item__qtd">{l.quantidadeAtual} un.</span>
                     </li>
                   ))}

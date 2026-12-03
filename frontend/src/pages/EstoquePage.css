@@ -31,9 +31,11 @@
 
 .lote-detalhe__meta {
   color: var(--color-text-muted);
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 
 .lote-detalhe__qtd {
-  font-size: 13px;
+  font-size: var(--text-md);
+  text-align: right;
+  min-width: 64px;
 }

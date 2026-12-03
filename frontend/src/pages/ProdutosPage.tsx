@@ -119,7 +119,7 @@ export function ProdutosPage() {
                 <th>Nome</th>
                 <th>Código de barras</th>
                 <th>Fabricante</th>
-                <th>Preço</th>
+                <th className="table__num">Preço</th>
                 <th>Status</th>
                 <th></th>
               </tr>
@@ -130,12 +130,12 @@ export function ProdutosPage() {
                   <td className="table__nome">
                     <div>{p.nome}</div>
                     {p.principioAtivo && (
-                      <div className="table__muted">{p.principioAtivo}</div>
+                      <div className="table__sub">{p.principioAtivo}</div>
                     )}
                   </td>
-                  <td className="table__muted">{p.codigoBarras ?? '—'}</td>
+                  <td className="table__muted mono">{p.codigoBarras ?? '—'}</td>
                   <td>{p.fabricante ?? '—'}</td>
-                  <td>R$ {Number(p.preco).toFixed(2)}</td>
+                  <td className="table__num">R$ {Number(p.preco).toFixed(2)}</td>
                   <td>
                     {p.controlado ? (
                       <Badge variant="danger">Controlado</Badge>

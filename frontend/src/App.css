@@ -7,7 +7,7 @@
 .app-main {
   flex: 1;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: var(--space-5);
+  padding: var(--space-4) var(--space-5);
 }

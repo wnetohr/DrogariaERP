@@ -1,36 +1,53 @@
 .header {
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 
 .header__inner {
-  max-width: 1100px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 0 var(--space-5);
-  height: 56px;
+  height: 48px;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: var(--space-6);
 }
 
 .header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--text-base);
+  letter-spacing: -0.01em;
+}
+
+/* Marca: um traço vermelho, não um símbolo farmacêutico */
+.header__brand::before {
+  content: '';
+  width: 3px;
+  height: 16px;
+  background: var(--color-primary);
 }
 
 .header__nav {
   display: flex;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
 .header__link {
+  position: relative;
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--color-text-muted);
-  font-size: 13px;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--text-md);
+  font-weight: 500;
+  padding: 0 var(--space-3);
+  transition: color var(--duration-fast) ease;
 }
 
 .header__link:hover {
@@ -39,5 +56,15 @@
 
 .header__link--active {
   color: var(--color-text);
-  background: var(--color-surface-hover);
+}
+
+/* Estado ativo: sublinhado vermelho de 2px */
+.header__link--active::after {
+  content: '';
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-primary);
 }

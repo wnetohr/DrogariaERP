@@ -8,12 +8,12 @@
 
 .checkbox input {
   accent-color: var(--color-primary);
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   cursor: pointer;
 }
 
 .checkbox__label {
-  font-size: 13px;
+  font-size: var(--text-md);
   color: var(--color-text);
 }

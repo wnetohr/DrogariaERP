@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import './Badge.css'
 
-type Variant = 'neutral' | 'success' | 'warning' | 'danger'
+type Variant = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 
 interface BadgeProps {
   variant?: Variant

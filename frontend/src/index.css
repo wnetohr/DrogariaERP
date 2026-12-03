@@ -1,23 +1,75 @@
+/*
+ * Drogaria ERP — Design System "Balcão"
+ * Canvas branco, neutros frios (chroma ≤ 0.01) e um único vermelho farmacêutico
+ * usado como SINAL: ação primária, alerta crítico e navegação ativa.
+ * Especificação completa: design-system/drogaria-erp/MASTER.md
+ */
 :root {
-  /* Cores — dark theme minimalista */
-  --color-bg: #0f1115;
-  --color-surface: #16181d;
-  --color-surface-hover: #1c1f26;
-  --color-border: #262b34;
-  --color-text: #e8eaed;
-  --color-text-muted: #9099a6;
-  --color-primary: #5b7cfa;
-  --color-primary-hover: #6f8bff;
-  --color-danger: #ef4444;
-  --color-success: #22c55e;
-  --color-warning: #f59e0b;
+  /* ── Primitivos: neutros frios (OKLCH, hue 250, chroma ≤ 0.009) ── */
+  --neutral-0: #ffffff;   /* oklch(1 0 0) */
+  --neutral-50: #f9fafc;  /* oklch(0.985 0.003 250) */
+  --neutral-100: #f2f4f7; /* oklch(0.967 0.004 250) */
+  --neutral-150: #eaedf0; /* oklch(0.945 0.005 250) */
+  --neutral-200: #e2e5e8; /* oklch(0.920 0.006 250) */
+  --neutral-300: #d1d5d9; /* oklch(0.870 0.007 250) */
+  --neutral-400: #a1a5a9; /* oklch(0.720 0.008 250) */
+  --neutral-500: #71757a; /* oklch(0.560 0.009 250) — 4.65:1 no branco */
+  --neutral-600: #575b60; /* oklch(0.470 0.009 250) */
+  --neutral-700: #3f4347; /* oklch(0.380 0.009 250) */
+  --neutral-900: #181b1e; /* oklch(0.220 0.008 250) */
 
-  /* Raio */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  /* ── Primitivos: vermelho farmacêutico (marca) ── */
+  --brand-50: #fdf2f1;  /* oklch(0.970 0.012 27) */
+  --brand-100: #fae4e1; /* oklch(0.935 0.025 27) */
+  --brand-600: #af302b; /* oklch(0.505 0.165 27) — 6.39:1 */
+  --brand-700: #952421; /* oklch(0.445 0.150 27) — 8.21:1 */
 
-  /* Espaçamento */
+  /* ── Primitivos: status (distintos do vermelho de marca) ── */
+  --amber-50: #fdf6e8;   /* oklch(0.975 0.020 85) */
+  --amber-600: #c18d3d;  /* oklch(0.680 0.115 75) — barras/indicadores */
+  --amber-700: #845922;  /* oklch(0.500 0.090 70) — texto 6.12:1 */
+  --green-50: #edf8f2;   /* oklch(0.970 0.015 160) */
+  --green-700: #2b684b;  /* oklch(0.470 0.080 160) — 6.55:1 */
+  --berry-50: #fdf1f6;   /* oklch(0.970 0.014 350) */
+  --berry-600: #9e366f;  /* oklch(0.500 0.150 350) — 6.53:1 */
+  --slate-700: #3e5b79;  /* oklch(0.460 0.060 250) — 7.10:1 */
+
+  /* ── Semânticos (componentes usam SOMENTE estes) ── */
+  --color-bg: var(--neutral-0);
+  --color-surface: var(--neutral-0);
+  --color-surface-subtle: var(--neutral-50);
+  --color-surface-hover: var(--neutral-100);
+  --color-border: var(--neutral-200);
+  --color-border-strong: var(--neutral-300);
+  --color-text: var(--neutral-900);
+  --color-text-secondary: var(--neutral-600);
+  --color-text-muted: var(--neutral-500);
+
+  --color-primary: var(--brand-600);
+  --color-primary-hover: var(--brand-700);
+  --color-on-primary: #ffffff;
+  --color-critical: var(--brand-600);
+  --color-critical-bg: var(--brand-50);
+
+  --color-warning: var(--amber-700);
+  --color-warning-bar: var(--amber-600);
+  --color-warning-bg: var(--amber-50);
+  --color-success: var(--green-700);
+  --color-success-bg: var(--green-50);
+  --color-danger: var(--berry-600); /* erro de sistema/validação e ações destrutivas */
+  --color-danger-bg: var(--berry-50);
+  --color-info: var(--slate-700);
+  --color-info-bg: var(--neutral-100);
+
+  --color-focus: var(--brand-600);
+  --color-overlay: rgba(24, 27, 30, 0.32);
+
+  /* Raio — máx. 8px em componentes de dados */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Espaçamento — grid de 4px */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -25,9 +77,22 @@
   --space-5: 24px;
   --space-6: 32px;
 
+  /* Elevação — sombras curtas e nítidas, nunca difusas */
+  --shadow-sm: 0 1px 2px rgba(24, 27, 30, 0.06);
+  --shadow-md: 0 4px 12px rgba(24, 27, 30, 0.1);
+
+  /* Movimento — apenas feedback de estado, nunca atrasa leitura */
+  --duration-fast: 100ms;
+
   /* Tipografia */
-  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-sans: 'Fira Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Fira Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
 }
 
 * {
@@ -45,8 +110,9 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: var(--text-md);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -64,11 +130,20 @@ p {
   margin: 0;
 }
 
-button {
-  font-family: inherit;
-}
-
+button,
 input,
 select {
   font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

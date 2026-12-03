@@ -1,3 +1,4 @@
+/* Tabela — componente central do sistema */
 .table-card {
   padding: 0;
   overflow: hidden;
@@ -6,23 +7,29 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 
 .table th {
+  position: sticky;
+  top: 0;
   text-align: left;
-  color: var(--color-text-muted);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-secondary);
   font-weight: 500;
-  font-size: 11px;
+  font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: var(--space-3) var(--space-4);
+  letter-spacing: 0.05em;
+  padding: var(--space-2) var(--space-3);
   border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
 }
 
 .table td {
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--color-border);
+  height: 36px;
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--neutral-150);
+  vertical-align: middle;
 }
 
 .table tbody tr:last-child td {
@@ -30,7 +37,14 @@
 }
 
 .table tbody tr:hover {
-  background: var(--color-surface-hover);
+  background: var(--color-surface-subtle);
+}
+
+/* Colunas numéricas (preço, quantidade, datas): à direita, algarismos tabulares */
+.table .table__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .table__nome {
@@ -41,8 +55,18 @@
   color: var(--color-text-muted);
 }
 
-.table__actions {
-  display: flex;
-  gap: var(--space-2);
-  justify-content: flex-end;
+.table__sub {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+/* Mantém a célula como table-cell: flex no <td> quebra a borda inferior da linha */
+.table td.table__actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table__actions > * + * {
+  margin-left: var(--space-1);
 }

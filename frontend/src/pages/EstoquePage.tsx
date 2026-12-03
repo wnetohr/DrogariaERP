@@ -79,7 +79,7 @@ export function EstoquePage() {
                 <th>Produto</th>
                 <th>Código de barras</th>
                 <th>Status</th>
-                <th>Qtd. total</th>
+                <th className="table__num">Qtd. total</th>
                 <th></th>
               </tr>
             </thead>
@@ -87,7 +87,7 @@ export function EstoquePage() {
               {itens.map((item) => (
                 <tr key={item.produtoId}>
                   <td className="table__nome">{item.nome}</td>
-                  <td className="table__muted">{item.codigoBarras ?? '—'}</td>
+                  <td className="table__muted mono">{item.codigoBarras ?? '—'}</td>
                   <td>
                     {item.controlado ? (
                       <Badge variant="danger">Controlado</Badge>
@@ -95,7 +95,7 @@ export function EstoquePage() {
                       <Badge variant="neutral">Livre</Badge>
                     )}
                   </td>
-                  <td className={item.quantidadeTotal === 0 ? 'table__muted' : ''}>
+                  <td className={`table__num ${item.quantidadeTotal === 0 ? 'table__muted' : ''}`}>
                     {item.quantidadeTotal} un.
                   </td>
                   <td className="table__actions">
@@ -124,7 +124,7 @@ export function EstoquePage() {
             {lotes.map((l) => (
               <li key={l.id} className="lote-detalhe__item">
                 <div className="lote-detalhe__info">
-                  <span className="lote-detalhe__numero">{l.numeroLote}</span>
+                  <span className="lote-detalhe__numero mono">{l.numeroLote}</span>
                   <span className="lote-detalhe__meta">
                     Validade {formatarData(l.dataValidade)}
                   </span>

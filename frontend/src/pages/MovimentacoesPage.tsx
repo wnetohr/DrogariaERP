@@ -128,28 +128,28 @@ export function MovimentacoesPage() {
           <table className="table">
             <thead>
               <tr>
-                <th>Data/Hora</th>
+                <th className="table__num">Data/Hora</th>
                 <th>Produto</th>
                 <th>Lote</th>
                 <th>Tipo</th>
-                <th>Qtd.</th>
+                <th className="table__num">Qtd.</th>
                 <th>Dispensação</th>
               </tr>
             </thead>
             <tbody>
               {movimentacoes.map((m) => (
                 <tr key={m.id}>
-                  <td className="table__muted">{formatarDataHora(m.dataHora)}</td>
+                  <td className="table__muted table__num">{formatarDataHora(m.dataHora)}</td>
                   <td className="table__nome">{m.produtoNome}</td>
-                  <td>{m.numeroLote}</td>
+                  <td className="mono">{m.numeroLote}</td>
                   <td>
                     {m.tipo === 'entrada' ? (
                       <Badge variant="success">Entrada</Badge>
                     ) : (
-                      <Badge variant="warning">Saída</Badge>
+                      <Badge variant="info">Saída</Badge>
                     )}
                   </td>
-                  <td>{m.quantidade} un.</td>
+                  <td className="table__num">{m.quantidade} un.</td>
                   <td className="table__muted">
                     {m.dispensacaoId ? (
                       <>

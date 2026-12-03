@@ -92,8 +92,8 @@ export function AlertaPage() {
               <tr>
                 <th>Produto</th>
                 <th>Lote</th>
-                <th>Validade</th>
-                <th>Qtd.</th>
+                <th className="table__num">Validade</th>
+                <th className="table__num">Qtd.</th>
                 <th>Situação</th>
               </tr>
             </thead>
@@ -103,9 +103,9 @@ export function AlertaPage() {
                 return (
                   <tr key={a.loteId} className={a.vencido ? 'linha-vencido' : ''}>
                     <td className="table__nome">{a.produtoNome}</td>
-                    <td>{a.numeroLote}</td>
-                    <td>{formatarData(a.dataValidade)}</td>
-                    <td>{a.quantidadeAtual} un.</td>
+                    <td className="mono">{a.numeroLote}</td>
+                    <td className="table__num">{formatarData(a.dataValidade)}</td>
+                    <td className="table__num">{a.quantidadeAtual} un.</td>
                     <td>
                       <Badge variant={s.variante}>{s.texto}</Badge>
                     </td>

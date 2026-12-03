@@ -1,6 +1,6 @@
 ### Regras
 **1. Só implemente funcionalidades que forem explicitamente pedidas e não altere uma funcionalidade sem pedir confirmação
-**2. Design System: o projeto deve ter um design system próprio. Os componentes devem seguir a mesma identidade visual e ser reutilizados sempre que possível. Tema dark e visual minimalista.
+**2. Design System: o projeto deve ter um design system próprio (ver `design-system/drogaria-erp/MASTER.md`). Os componentes devem seguir a mesma identidade visual e ser reutilizados sempre que possível. Tema claro (canvas branco) com vermelho farmacêutico dessaturado como único acento, alta densidade de dados.
 
 ### 🎯 Funcionalidades Necessárias
 
